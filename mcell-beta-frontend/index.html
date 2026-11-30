@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b2e">
+  <title>Mcell | Acesso beta</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="layout">
+    <aside class="intro" aria-labelledby="brand-title">
+      <div class="brand-mark" aria-hidden="true">M</div>
+      <p class="eyebrow">MCELL · PROTÓTIPO BETA</p>
+      <h1 id="brand-title">Um acesso simples para começar.</h1>
+      <p class="intro-copy">Esta etapa valida a experiência de cadastro e entrada antes da integração com PHP e banco de dados.</p>
+      <div class="demo-note">
+        <span class="note-icon" aria-hidden="true">i</span>
+        <p>Ambiente demonstrativo. Use dados fictícios; as contas não são salvas e serão apagadas ao recarregar a página.</p>
+      </div>
+    </aside>
+
+    <section class="panel" aria-label="Cadastro e acesso">
+      <div id="auth-view">
+        <div class="tabs" role="tablist" aria-label="Escolha uma opção">
+          <button class="tab is-active" id="tab-login" type="button" role="tab" aria-selected="true" aria-controls="login-panel">Entrar</button>
+          <button class="tab" id="tab-register" type="button" role="tab" aria-selected="false" aria-controls="register-panel">Criar conta</button>
+        </div>
+
+        <section id="login-panel" class="form-panel" role="tabpanel" aria-labelledby="tab-login">
+          <h2>Boas-vindas</h2>
+          <p class="subheading">Entre com seu nome de usuário e senha.</p>
+          <form id="login-form" novalidate>
+            <label for="login-username">Nome de usuário</label>
+            <input id="login-username" name="username" type="text" minlength="3" maxlength="32" autocomplete="username" placeholder="Ex.: raphael.mcell" required>
+
+            <label for="login-password">Senha</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required>
+
+            <button class="primary-button" type="submit">Entrar <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="switch-copy">Ainda não tem conta? <button class="text-button" type="button" data-switch="register">Criar usuário</button></p>
+        </section>
+
+        <section id="register-panel" class="form-panel is-hidden" role="tabpanel" aria-labelledby="tab-register" hidden>
+          <h2>Criar conta de teste</h2>
+          <p class="subheading">Escolha um usuário e uma senha para testar.</p>
+          <form id="register-form" novalidate>
+            <label for="register-username">Nome de usuário</label>
+            <input id="register-username" name="username" type="text" minlength="3" maxlength="32" autocomplete="username" placeholder="3–32 caracteres" required aria-describedby="username-hint">
+            <small id="username-hint" class="field-hint">Use letras sem acento, números, ponto, traço ou sublinhado.</small>
+
+            <label for="register-password">Senha</label>
+            <input id="register-password" name="password" type="password" minlength="8" autocomplete="new-password" placeholder="Mínimo de 8 caracteres" required>
+
+            <button class="primary-button" type="submit">Criar conta <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="switch-copy">Já tem uma conta? <button class="text-button" type="button" data-switch="login">Entrar</button></p>
+        </section>
+      </div>
+
+      <section id="welcome-view" class="welcome is-hidden" aria-live="polite" hidden>
+        <span class="success-mark" aria-hidden="true">✓</span>
+        <p class="eyebrow">SESSÃO DE DEMONSTRAÇÃO</p>
+        <h2>Olá, <span id="welcome-username"></span>.</h2>
+        <p class="subheading">A interface confirmou o acesso. Nesta etapa, a sessão existe somente nesta página.</p>
+        <button id="logout-button" class="secondary-button" type="button">Sair</button>
+      </section>
+
+      <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+      <p class="panel-footer">Mcell · Protótipo de interface</p>
+    </section>
+  </main>
+</body>
+</html>
